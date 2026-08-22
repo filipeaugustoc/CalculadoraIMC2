@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de IMC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">BMI</span>
+          <div>
+            <p class="eyebrow">Saúde & bem-estar</p>
+            <h1>Calculadora de IMC</h1>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel calculator-panel">
+          <div class="section-header">
+            <span class="badge">Novo cálculo</span>
+            <h2>Informe seus dados</h2>
+          </div>
+
+          <form id="imc-form" class="imc-form">
+            <div class="field">
+              <label for="peso">Peso (kg)</label>
+              <input id="peso" name="peso" type="number" min="1" step="0.1" placeholder="Ex: 68.5" required />
+            </div>
+
+            <div class="field">
+              <label for="altura">Altura (cm)</label>
+              <input id="altura" name="altura" type="number" min="50" max="250" step="0.1" placeholder="Ex: 172" required />
+            </div>
+
+            <div class="field">
+              <label for="idade">Idade</label>
+              <input id="idade" name="idade" type="number" min="1" max="120" placeholder="Ex: 29" required />
+            </div>
+
+            <div class="field field-radio">
+              <span>Sexo</span>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="sexo" value="masculino" checked />
+                  <span>Masculino</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="sexo" value="feminino" />
+                  <span>Feminino</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Calcular IMC</button>
+            <button type="button" class="secondary-btn" id="limpar-btn">Limpar</button>
+          </form>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="result-header">
+            <span class="badge badge-alt">Resultado</span>
+            <h2>Seu índice</h2>
+          </div>
+
+          <div class="score-card" id="score-card">
+            <div class="score-number" id="imc-valor">--</div>
+            <div class="score-label" id="imc-categoria">Aguardando dados</div>
+          </div>
+
+          <div class="result-meta">
+            <div class="meta-item">
+              <span>Classificação</span>
+              <strong id="classificacao">--</strong>
+            </div>
+            <div class="meta-item">
+              <span>Peso ideal</span>
+              <strong id="peso-ideal">--</strong>
+            </div>
+          </div>
+
+          <div class="advice" id="advice-box">
+            Preencha os dados e calcule seu IMC para obter uma análise rápida.
+          </div>
+        </section>
+      </main>
+
+      <section class="panel history-panel">
+        <div class="section-header">
+          <span class="badge">Histórico</span>
+          <h2>Últimos cálculos</h2>
+        </div>
+        <ul id="historico-list" class="historico-list">
+          <li class="empty-state">Nenhum cálculo salvo ainda.</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
